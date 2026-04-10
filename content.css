@@ -1,0 +1,112 @@
+/* Glassmorphic blocking overlay */
+#daily-task-reminder-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 2147483647; /* Maximum possible z-index */
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  font-family: 'Inter', system-ui, sans-serif !important;
+  color: #f8fafc !important;
+}
+
+#daily-task-reminder-modal {
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 40px;
+  border-radius: 20px;
+  width: 450px;
+  max-width: 90%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  animation: dtr-fadein 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-sizing: border-box;
+}
+
+@keyframes dtr-fadein {
+  from { opacity: 0; transform: translateY(30px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+#dtr-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+#dtr-header h1 {
+  font-size: 28px !important;
+  margin: 0 0 10px 0 !important;
+  font-weight: 800 !important;
+  background: linear-gradient(135deg, #c084fc, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2 !important;
+}
+
+#dtr-header p {
+  margin: 0 !important;
+  color: #94a3b8 !important;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+}
+
+.dtr-task-item {
+  display: flex !important;
+  align-items: center !important;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px 20px !important;
+  border-radius: 12px;
+  margin-bottom: 12px !important;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.dtr-task-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dtr-task-item input[type="checkbox"] {
+  width: 22px !important;
+  height: 22px !important;
+  margin: 0 16px 0 0 !important;
+  cursor: pointer;
+  accent-color: #818cf8;
+}
+
+.dtr-task-title {
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: #f8fafc !important;
+  flex: 1;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+}
+
+#dtr-submit-btn {
+  width: 100% !important;
+  padding: 16px !important;
+  background: #6366f1 !important;
+  color: white !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  margin-top: 24px !important;
+  transition: background 0.2s !important;
+  box-sizing: border-box;
+}
+
+#dtr-submit-btn:hover {
+  background: #4f46e5 !important;
+}
+

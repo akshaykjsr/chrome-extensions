@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Daily Task Reminder",
+  "version": "1.0",
+  "description": "Constant reminders for daily tasks to enforce completion.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "tabs"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Configure Tasks"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "all_frames": false
+    }
+  ]
+}
+

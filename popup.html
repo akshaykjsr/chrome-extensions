@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Daily Task Reminder</title>
+  <link rel="stylesheet" href="popup.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Task Reminder</h1>
+      <p>Configure your daily tasks</p>
+    </header>
+
+    <div class="settings">
+      <label for="cadence">Reminder Cadence (seconds):</label>
+      <input type="number" id="cadence" min="1" max="86400" value="900">
+    </div>
+
+    <div class="pause-settings">
+      <h4>Pause Reminders</h4>
+      <div class="pause-controls" id="pauseControls">
+        <input type="number" id="pauseValue" min="1" value="10">
+        <select id="pauseUnit">
+          <option value="minutes">Minutes</option>
+          <option value="hours">Hours</option>
+        </select>
+        <button id="pauseBtn" class="pause-btn">Pause</button>
+      </div>
+      <div id="pauseStatus" class="pause-status hidden">
+        <span>Paused until <b id="pausedUntilTime">--:--</b></span>
+        <button id="resumeBtn" class="resume-btn">Resume</button>
+      </div>
+    </div>
+
+    <div class="task-list" id="taskList">
+      <!-- Tasks will be injected here -->
+    </div>
+
+    <div class="add-task">
+      <h3>Add New Task</h3>
+      <input type="text" id="taskTitle" placeholder="e.g. Learn DSA for 1hr" />
+      <div class="days-picker">
+        <label class="select-all-label"><input type="checkbox" id="selectAllDays"> <strong>Everyday</strong></label>
+        <label><input type="checkbox" value="0" class="day-cb"> Sun</label>
+        <label><input type="checkbox" value="1" class="day-cb"> Mon</label>
+        <label><input type="checkbox" value="2" class="day-cb"> Tue</label>
+        <label><input type="checkbox" value="3" class="day-cb"> Wed</label>
+        <label><input type="checkbox" value="4" class="day-cb"> Thu</label>
+        <label><input type="checkbox" value="5" class="day-cb"> Fri</label>
+        <label><input type="checkbox" value="6" class="day-cb"> Sat</label>
+      </div>
+      <button id="addTaskBtn">Add Task</button>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
+
