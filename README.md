@@ -41,3 +41,6 @@ If you're jumping into a meeting or a gaming session, the un-bypassable popup ca
 - Use the **Pause Settings** in the popup to set a numeric timeout in `Minutes` or `Hours`.
 - When engaged, `content.js` will quietly yield to your pause window, replacing the configuration setup with a running countdown indicator until normal operations resume.
 
+
+### 5. Demo Video on Youtube
+https://youtu.be/OCh1wNYd1nY
